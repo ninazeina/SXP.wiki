@@ -48,6 +48,9 @@ Note that other languages than solidity also exist, notably Serpent and LLL. Leg
 So, at this stage, you'll need two things: the compiled code, and the Application Binary Interface, which is a JavaScript Object that defines how to interact with the contract.
 We are using **EthereumJ** client since it fits our needs perfectly, however you can start by using **geth** which is the official Ethereum client in order to apprehend the concepts of compiling, deploying and mining. And more importantly, **managing your accounts**.
 
-
+So, go to [EthereumJ](https://github.com/ethereum/ethereumj) and follow wisely instructions for installation.
+Once you're done, you can go to your ethereumj folder using command `cd your_path/ethereumj`.  
+Then just launch `./gradlew build` and wait for the process to finish.
+You can now change your config : ethereumj.conf to adjust it to your needs.
 
 
