@@ -25,11 +25,11 @@ Usage of Solidity is recommended, as it is the most common way to write a contra
 ### Step 1 : Write your first contract
 
 [Learn more about contracts !](https://github.com/ethereum/go-ethereum/wiki/Contracts-and-Transactions)
-Now that you've mastered the basics of Ethereum blockchain and its related contracts, let's begin with your first typical contract, a simple calculator : 
+Now that you've mastered the basics of Ethereum blockchain and its related contracts, let's begin with your first typical contract, a (very) simple calculator : 
 
-`contract Sample {
-            int i;
-            function inc(int n) {
+`contract Sample {  
+           int i;  
+            function inc(int n) {  
                i = i + n;
             }
             function get() returns (int) {
@@ -37,7 +37,7 @@ Now that you've mastered the basics of Ethereum blockchain and its related contr
             }
 };`
 
-This contract is really basic, composed of two functions which respectively increase the value of a given integer and then returns it.
+This contract is really basic, composed of two functions which respectively increase the value of a given integer and then returns it.  
 Now before being able to deploy it though, we need to compile that contract.
 Contracts live on the blockchain in an Ethereum-specific binary format (Ethereum Virtual Machine (EVM) byte-code). Contracts are typically written in some high level language and then compiled into byte code to be uploaded on the blockchain.
 
@@ -46,8 +46,8 @@ Note that other languages than solidity also exist, notably Serpent and LLL. Leg
 ### Step 2 : Compile your first contract
 
 So, at this stage, you'll need two things: the compiled code, and the Application Binary Interface, which is a JavaScript Object that defines how to interact with the contract.
-We are using **EthereumJ** client since it fits our needs perfectly, however you can start by using **geth** which is the official Ethereum client in order to apprehend the concepts of compiling, deploying and mining.
+We are using **EthereumJ** client since it fits our needs perfectly, however you can start by using **geth** which is the official Ethereum client in order to apprehend the concepts of compiling, deploying and mining. And more importantly, **managing your accounts**.
 
-* Using geth
+
 
 
