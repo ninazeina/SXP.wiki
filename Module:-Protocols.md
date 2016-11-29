@@ -1,20 +1,63 @@
+# **Introduction**
 
-## Role
-
-With SXP users can publish what they have to offer, and find what meets their demands. At some point a deal may be found, and formalized into a contract. Hence the need for contract signing protocols. These are not an easy matter. They are described in [this Wiki](http://secure-exchange-protocols.org/index.php?title=Secure_Contract_Signing_Protocol). Currently, this package contains an implementation of the two-party version of this protocol.
-Informations about the Ethereum Blockchain can be found here : [FR] https://blockchainfrance.net/2016/03/04/comprendre-ethereum/ and here : https://www.ethereum.org/.
+Before using our Establisher protocol, it is highly recommended to familiarize yourself with the Blockchain technology, SmartContracts, and mostly with [Ethereum](https://www.ethereum.org/), a decentralized application that runs smart contracts on its blockchain. Our whole deploying contract protocol relies on two modules : Establisher and EthereumJ, which is implemented by Establisher.
 
 ## api
 
 * `Contract` allows to create, edit, and sign contracts.
-* `Establisher` and `EstablisherListener` have no implementation yet.
-* `EthereumJ` is a pure Java implementation of the Ethereum Protocol.
+* `Establisher` and `EstablisherListener`
+* `EthereumJ` a pure Java implementation of the Ethereum Protocol. Ethereum client.
 
 ## implementation
 
 * `contract.ElGamalContract` El Gamal based contracts.
 * `sigma` implements sigma protocols. The main parts of the sigma protocol are located in `sigma.Sender` and `sigma.Receiver`.
 * `ethereumj-core` implements the creation, compilation and deployment of a contract on the Ropsten Ethereum Blockchain
+
+## Module Establisher
+
+Establisher is a protocol which connect two peers and allow them to communicate through jxta service, and that implements the Java implementation protocol of Ethereum, EthereumJ.
+jxta is a service we implemented by ourselves.   
+Usage is the following : connecting two peers and allowing them to exchange about whether they want to make a deal or not on the SXP free market. If they will to do so, Establisher creates a contract written in Solidity (high-level language similar to JavaScript, used to write SmartContracts), launch the EthereumJ client that will compile the corresponding contract and deploy it on the Ethereum blockchain, so it could be signed.  
+
+### Authors : 
+* [Benjamin Soriano](benjamin13127@gmail.com), [Nina Thiongane](ninazeina@gmail.com)  
+
+## Installation
+
+
+## Module EthereumJ
+
+EthereumJ is an Ethereum client. It is a pure Java implementation of the Ethereum protocol.  
+This client allows us to create or retrieve a SmartContract, compile it into bytecode, deploy it on the Ethereum blockchain, and call its inherent functions later. EthereumJ gets the contract from Establisher, then call the Solc compilator, which compiles contacts written in Solidity into bytecode. Once our contract is compiled, EthereumJ synchronizes with the Ethereum blockchain and deploy our contract on it via a specific transaction. Then we are able to call the functions inherent to our SmartContract, and "modify" its state, like signing a transaction, for exemple.  
+
+
+### Authors : 
+* [Alexis Mestrallet](alex6683@hotmail.fr), [Philippe Risch](philippe.risch@etu.univ-amu.fr)
+
+## Installation
+
+From command line (Linux users only, our protocol wasn't implemented for windaube) :  
+
+`git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/`  
+`cd your_path/ethereumj`  
+`/gradlew build`  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Deploying Contract Guide
 
