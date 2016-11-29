@@ -41,7 +41,22 @@ From command line (Linux users only, our protocol wasn't implemented for windaub
 
 `git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/`  
 `cd your_path/ethereumj`  
-`/gradlew build`  
+`/gradlew build` 
+
+for others installation options, see official repository [EthereumJ](https://github.com/ethereum/ethereumj)
+
+## Usage
+
+ * Launch a sample : 
+
+`./gradlew run [-PmainClass=<sample class>]`
+
+* Launch a synch with a specific blockchain (Ropsten for example): 
+
+`./gradlew run runRopsten`
+
+
+
 
 
 
