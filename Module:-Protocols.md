@@ -38,11 +38,27 @@ This client allows us to create or retrieve a SmartContract, compile it into byt
 
 From command line (Linux users only, our protocol wasn't implemented for windaube) :  
 
-<code> git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/ </br> 
-cd your_path/ethereumj  </br>
-./gradlew build </code> 
+<code> git clone https://github.com/ethereum/ethereumj     *In the repository of your choice* </code>  
+<code> cd your_path/ethereumj </code>  
+<code>./gradlew build </code> 
 
+You can also change the configuration of ethereumj by editing the ethereumj.conf file (in ethereumj-core/src/main/resources/). Allows you to choose the blockchain you want to use for example (line 145), or the range of peers you want to connect to.. everything is customizable here to your needs.
 for full installation options, see the official repository here : [EthereumJ](https://github.com/ethereum/ethereumj)
+
+## Import EthereumJ in your Java project
+
+<code> <repository>
+    <id>jfrog-snapshots</id>
+    <name>oss.jfrog.org</name>
+    <url>https://oss.jfrog.org/libs-snapshot/</url>
+    <snapshots><enabled>true</enabled></snapshots>
+</repository>
+<!-- ... -->
+<dependency>
+   <groupId>org.ethereum</groupId>
+   <artifactId>ethereumj-core</artifactId>
+   <version>0.8.1-SNAPSHOT</version>
+</dependency> </code>
 
 ## Usage
 
