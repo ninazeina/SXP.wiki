@@ -1,4 +1,4 @@
-# # **Introduction**
+## **Introduction**
 
 Before using our Establisher protocol, it is highly recommended to familiarize yourself with the Blockchain technology, SmartContracts, and mostly with [Ethereum](https://www.ethereum.org/), a decentralized application that runs smart contracts on its blockchain. Our whole deploying contract protocol relies on two modules: Establisher and EthereumJ, which is implemented by Establisher. The main goal of our protocol is to deploy a contract on a blockchain based on the wishes and the terms defined by two SXP users.
 
