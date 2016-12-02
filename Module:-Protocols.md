@@ -1,12 +1,11 @@
-# **Introduction**
+# # **Introduction**
 
-Before using our Establisher protocol, it is highly recommended to familiarize yourself with the Blockchain technology, SmartContracts, and mostly with [Ethereum](https://www.ethereum.org/), a decentralized application that runs smart contracts on its blockchain. Our whole deploying contract protocol relies on two modules: Establisher and EthereumJ, which is implemented by Establisher.
+Before using our Establisher protocol, it is highly recommended to familiarize yourself with the Blockchain technology, SmartContracts, and mostly with [Ethereum](https://www.ethereum.org/), a decentralized application that runs smart contracts on its blockchain. Our whole deploying contract protocol relies on two modules: Establisher and EthereumJ, which is implemented by Establisher. The main goal of our protocol is to deploy a contract on a blockchain based on the wishes and the terms defined by two SXP users.
 
 ## api
 
-* `Contract` allows to create, edit, and sign contracts.
 * `Establisher` and `EstablisherListener`
-* `EthereumJ` a pure Java implementation of the Ethereum Protocol. Ethereum client.
+* `EthereumJ` a pure Java implementation of the Ethereum Protocol, an Ethereum client.
 
 ## implementation
 
@@ -18,7 +17,7 @@ Before using our Establisher protocol, it is highly recommended to familiarize y
 
 Establisher is a protocol which connect two peers and allow them to communicate through jxta service, and that implements the Java implementation protocol of Ethereum, EthereumJ.
 jxta is a service we implemented by ourselves.   
-Usage is the following : connecting two peers and allowing them to exchange about whether they want to make a deal or not on the SXP free market. If they will to do so, Establisher creates a contract written in Solidity (high-level language similar to JavaScript, used to write SmartContracts), launch the EthereumJ client that will compile the corresponding contract and deploy it on the Ethereum blockchain, so it could be signed.  
+Usage is the following : connecting two peers and allowing them to exchange about whether they want to make a deal or not on the SXP free market. If they will to do so, Establisher creates a contract written in Solidity (high-level language similar to JavaScript, used to write SmartContracts), based on the terms defined by the user who firstly wanted to make a trade, then launch the EthereumJ client that will compile the corresponding contract and deploy it on the Ethereum blockchain, so it could be signed.  
 
 ### Authors : 
 * [Benjamin Soriano](benjamin13127@gmail.com), [Nina Thiongane](ninazeina@gmail.com)  
