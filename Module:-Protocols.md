@@ -38,11 +38,11 @@ This client allows us to create or retrieve a SmartContract, compile it into byt
 
 From command line (Linux users only, our protocol wasn't implemented for windaube) :  
 
-`git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/`  
-`cd your_path/ethereumj`  
-`/gradlew build` 
+```git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/  
+cd your_path/ethereumj  
+/gradlew build``` 
 
-for others installation options, see official repository [EthereumJ](https://github.com/ethereum/ethereumj)
+for full installation options, see the official repository here : [EthereumJ](https://github.com/ethereum/ethereumj)
 
 ## Usage
 
