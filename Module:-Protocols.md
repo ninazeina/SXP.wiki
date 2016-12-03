@@ -43,7 +43,7 @@ From command line (Linux users only) :
 ```
 
 git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/
-cd your_path/ethereumj </code>  
+cd your_path/ethereumj
 ./gradlew build 
 
 ``` 
@@ -59,15 +59,15 @@ for full installation options, see the official repository here : [EthereumJ](ht
 
 * Launch a synch with a specific blockchain (Ropsten for example): 
 
-`./gradlew runRopsten`  /* lauching run instead of runRopsten run the Homestead Blockchain*/
+`./gradlew runRopsten`  (lauching run instead of runRopsten run the Homestead Blockchain)
 
 See ethereumj-core/build.gradle for all tasks.
 
 ## Import EthereumJ in your Java project
 
 
-Add https://oss.jfrog.org/libs-snapshot/ as a repository to your build script
-Add a dependency on org.ethereum:ethereumj-core:${VERSION}, where ${VERSION} is of the form 1.3.9-RELEASE.
+* Add https://oss.jfrog.org/libs-snapshot/ as a repository to your build script
+* Add a dependency on org.ethereum:ethereumj-core:${VERSION}, where ${VERSION} is of the form 1.3.9-RELEASE.
 
 As an exemple, insert this bloc into your build.gradle file, above others dependencies or repositories.
 
