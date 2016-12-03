@@ -129,6 +129,8 @@ We adjusted user.conf to our needs, by adding these lines :
 # can be either absolute or relative path
     database.dir = database-ropsten
 
+```
+
 ### Import the JAR into your SXP project
 
 Just copy/past you JAR file in the libs folder of your SXP project : 
