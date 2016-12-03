@@ -40,12 +40,11 @@ We made our protocol in a way that future developers of our project won't have t
 As an independent module :
 
 From command line (Linux users only) :  
-```
 
+```
 git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/
 cd your_path/ethereumj
 ./gradlew build 
-
 ``` 
 
 You can also change the configuration of ethereumj by editing the ethereumj.conf file (in ethereumj-core/src/main/resources/). It allows you to choose the blockchain you want to use for example (line 145), or the range of peers you want to connect to.. everything is customizable here to your needs.
@@ -81,21 +80,19 @@ repositories {
 dependencies {
 	compile 'org.ethereum:ethereumj-core:1.3.9-RELEASE'
 }
-
 ```
 
 ### Building an executable JAR
 
 ```
-
 cd ethereumj
 cp ethereumj-core/src/main/resources/ethereumj.conf ethereumj-core/src/main/resources/user.conf
 vim ethereumj-core/src/main/resources/user.conf # adjust user.conf to your needs
 ./gradlew clean shadowJar
-
 ```
 
 We adjusted user.conf to our needs, by adding these lines :
+
 ```
 # List of the peers to start
 # the search of the online peers
@@ -170,7 +167,6 @@ Usage of Solidity is recommended, as it is the most common way to write a contra
 Now that you've mastered the basics of Ethereum blockchain and its related contracts, let's begin with your first typical contract, a (very) simple calculator : 
 
 ```
-
 contract Sample {  
            int i;  
             function inc(int n) {  
@@ -180,7 +176,6 @@ contract Sample {
               return i;
             }
 };
-
 ```
 
 This contract is really basic, composed of two functions which respectively increase the value of a given integer and then returns it.  
@@ -193,10 +188,5 @@ Note that other languages than solidity also exist, notably Serpent and LLL. Leg
 
 So, at this stage, you'll need two things: the compiled code, and the Application Binary Interface, which is a JavaScript Object that defines how to interact with the contract.
 We are using **EthereumJ** client since it fits our needs perfectly, however you can start by using **geth** which is the official Ethereum client in order to apprehend the concepts of compiling, deploying and mining. And more importantly, **managing your Ethereum accounts**.
-
-So, go to [EthereumJ](https://github.com/ethereum/ethereumj) and follow wisely instructions for installation.
-Once you're done, you can go to your ethereumj folder using command `cd your_path/ethereumj`.  
-Then just launch `./gradlew build` and wait for the process to finish.
-You can now change your config : ethereumj.conf to adjust it to your needs.
 
 
