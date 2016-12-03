@@ -35,7 +35,7 @@ Note that each transaction on the blockchain will cost you a small amount of _et
 * Address :
 * Private Key :  
 
-Of course we insist that this is for testing purposes only, NEVER give your private key to anyone. It is possible to mine ether to your address, you can contact us for more infos.
+Of course we insist that this is for testing purposes only, NEVER give your private key to anyone. It is possible to mine ether to your address, you can contact us if there is no more ether stored at this address, we'll mine some for you !
 
 ### Authors : 
 * [Alexis Mestrallet](alex6683@hotmail.fr), [Philippe Risch](philippe.risch@etu.univ-amu.fr)
