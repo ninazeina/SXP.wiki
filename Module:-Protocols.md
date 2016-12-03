@@ -155,11 +155,13 @@ Just copy/past you JAR file in the libs folder of your SXP project :
 
 
 
-## Deploying Contract Guide
+## Usage of EthereumJ Protocol
 
 In order to deploy a contract, a solid comprehension of what a blockchain is and how it works is essential.
 Contracts are written in a high level programming-language similar to JavaScript.
-Usage of Solidity is recommended, as it is the most common way to write a contract for deployment purpose.
+Usage of Solidity is recommended, as it is the most common way to write a contract for deployment purpose.  
+We created a Java class which fully implements the org.ethereum package. By doing so, we abstracted the Ethereumj module so that we don't need to modify it to use it. We implemented all our methods in that class : EthereumjImpl.java.
+It is essential to synchronized a blockchain before attempting anything. That's why we are using an EthereumListener in order to check it, before going through the followings steps.
 
 ### Step 1 : Write your first contract
 
@@ -183,10 +185,17 @@ Now before being able to deploy it though, we need to compile that contract.
 Contracts live on the blockchain in an Ethereum-specific binary format (Ethereum Virtual Machine (EVM) byte-code). Contracts are typically written in some high level language and then compiled into byte code to be uploaded on the blockchain.
 
 Note that other languages than solidity also exist, notably Serpent and LLL. Legacy Mutan (an early c-like language) is no longer officially maintained.
+Note that a powerful online real-time Solidity-compilator allows you to write corrects contracts directly in your web-navigator [here](https://ethereum.github.io/browser-solidity/), so that you know your contract can be compiled before integrating it in your code.
 
 ### Step 2 : Compile your first contract
 
 So, at this stage, you'll need two things: the compiled code, and the Application Binary Interface, which is a JavaScript Object that defines how to interact with the contract.
 We are using **EthereumJ** client since it fits our needs perfectly, however you can start by using **geth** which is the official Ethereum client in order to apprehend the concepts of compiling, deploying and mining. And more importantly, **managing your Ethereum accounts**.
+Note that you need to reformat your contract by removing line-breaks so it fits into a string variable, before being able to call your compilation methods on it. You can use [these tools](http://www.textfixer.com/tools/remove-line-breaks.php).
+
+### Step 3 : Create transaction and Deployment
+
+Once again, we made a method which manage to create a new transaction with the compiled contract in it, and then deploy it on the chosen blockchain. Our method success only if the contract is effectively stored in the blockchain.
+Now, users will be able to sign each side separately. EthereumJ displays a lot of useful informations, such as a summary of the deploying state of the contract (hash, receive address, sender address, signature...). To check whether your transaction successfully made it to the blockchain or not, it is wise to use the [Ethereum Scanner](https://etherscan.io/) by placing the hash of your transaction in the search bar.
 
 
