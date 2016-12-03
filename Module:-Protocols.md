@@ -197,5 +197,10 @@ Note that you need to reformat your contract by removing line-breaks so it fits 
 
 Once again, we made a method which manage to create a new transaction with the compiled contract in it, and then deploy it on the chosen blockchain. Our method success only if the contract is effectively stored in the blockchain.
 Now, users will be able to sign each side separately. EthereumJ displays a lot of useful informations, such as a summary of the deploying state of the contract (hash, receive address, sender address, signature...). To check whether your transaction successfully made it to the blockchain or not, it is wise to use the [Ethereum Scanner](https://etherscan.io/) by placing the hash of your transaction in the search bar.
+So we do now have the address of our deployed contract, which will be useful to call the inherent functions of our contract.
+
+### Step 4 : Call constructor and function contract
+
+Now that your contract is (at least !) successfully deployed on the blockchain, all of the contracts functions are operationals and ready to be called.
 
 
