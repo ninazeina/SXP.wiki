@@ -95,20 +95,39 @@ vim ethereumj-core/src/main/resources/user.conf # adjust user.conf to your needs
 
 ```
 
-We modified user.conf that way, by adding these lines :
+We adjusted user.conf to our needs, by adding these lines :
 ```
 # List of the peers to start
-    # the search of the online peers
-    # values: [ip:port, ip:port, ip:port ...]
-    ip.list = [
+# the search of the online peers
+# values: [ip:port, ip:port, ip:port ...]
+    peer.discovery.ip.list = [
         "94.242.229.4:40404",
         "94.242.229.203:30303"
     ]
 
-    # Network id
-networkId = 3
+# Network id
+    peer.networkId = 3
+
+# the folder resources/genesis
+# contains several versions of
+# genesis configuration according
+# to the network the peer will run on
+    genesis = ropsten.json
+
+# Blockchain settings (constants and algorithms) which are
+# not described in the genesis file (like MINIMUM_DIFFICULTY or Mining algorithm)
+# The possible named presets are:
+# - main : the main network (Frontier-Homestead-...)
+# - morden: Morden test network
+# - testnet: Ethercamp test network
+# - olympic: pre-Frontier Olympic network
+# For custom network settings please refer to 'blockchain.config.class'
+    blockchain.config.name = "ropsten"
 
 
+# place to save physical storage files
+# can be either absolute or relative path
+    database.dir = database-ropsten
 
 ### Import the JAR into your SXP project
 
