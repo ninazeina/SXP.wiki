@@ -210,4 +210,7 @@ Now that your contract is (at least !) successfully deployed on the blockchain, 
 Calling the function of a contract means to create a new transaction, deploy it and modifying the state of the contract.  
 Just know that you need to call the functions you defined in your contract to execute them, for example calling <code> get() </code> in our <code> Sample </code> contract returns the value of the variable i.
 
+### Step 5 : Conclusion
+
+Now that you have all the elements in hands, you will be able to create your own protocol using EthereumJ.
 
