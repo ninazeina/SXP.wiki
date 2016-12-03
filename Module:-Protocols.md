@@ -28,7 +28,8 @@ Usage is the following : connecting two peers and allowing them to exchange abou
 ## Module EthereumJ
 
 EthereumJ is an Ethereum client. It is a pure Java implementation of the Ethereum protocol.  
-This client allows us to create or retrieve a SmartContract, compile it into bytecode, deploy it on the Ethereum blockchain, and call its inherent functions later. EthereumJ gets the contract from Establisher, then call the Solc compilator, which compiles contacts written in Solidity into bytecode. Once our contract is compiled, EthereumJ synchronizes with the Ethereum blockchain and deploy our contract on it via a specific transaction. Then we are able to call the functions inherent to our SmartContract, and "modify" its state, like signing a transaction, for exemple.  
+This client allows us to create or retrieve a SmartContract, compile it into bytecode, deploy it on the Ethereum blockchain, and call its inherent functions later. EthereumJ gets the contract from Establisher, then call the Solc compilator, which compiles contacts written in Solidity into bytecode. Once our contract is compiled, EthereumJ synchronizes with the Ethereum blockchain and deploy our contract on it via a specific transaction. Then we are able to call the functions inherent to our SmartContract, and "modify" its state, like signing a transaction, for exemple.
+We made our protocol in a way that future developers of our project won't have to code or manipulate EthereumJ, but only using it via SXP. In order to do so, we made a jar with our pre-configured Ethereumj package, which we added in the libs directory of our SXP project. Of course we will detail how to install EthereumJ as a independant module, so that you could configure it as you will.
 
 
 ### Authors : 
@@ -36,29 +37,19 @@ This client allows us to create or retrieve a SmartContract, compile it into byt
 
 ## Installation
 
-From command line (Linux users only, our protocol wasn't implemented for windaube) :  
+As an independent module :
 
-<code> git clone https://github.com/ethereum/ethereumj     *In the repository of your choice* </code>  
-<code> cd your_path/ethereumj </code>  
-<code>./gradlew build </code> 
+From command line (Linux users only) :  
+```
 
-You can also change the configuration of ethereumj by editing the ethereumj.conf file (in ethereumj-core/src/main/resources/). Allows you to choose the blockchain you want to use for example (line 145), or the range of peers you want to connect to.. everything is customizable here to your needs.
+git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/
+cd your_path/ethereumj </code>  
+./gradlew build 
+
+``` 
+
+You can also change the configuration of ethereumj by editing the ethereumj.conf file (in ethereumj-core/src/main/resources/). It allows you to choose the blockchain you want to use for example (line 145), or the range of peers you want to connect to.. everything is customizable here to your needs.
 for full installation options, see the official repository here : [EthereumJ](https://github.com/ethereum/ethereumj)
-
-## Import EthereumJ in your Java project
-
-<code> <repository>
-    <id>jfrog-snapshots</id>
-    <name>oss.jfrog.org</name>
-    <url>https://oss.jfrog.org/libs-snapshot/</url>
-    <snapshots><enabled>true</enabled></snapshots>
-</repository>
-<!-- ... -->
-<dependency>
-   <groupId>org.ethereum</groupId>
-   <artifactId>ethereumj-core</artifactId>
-   <version>0.8.1-SNAPSHOT</version>
-</dependency> </code>
 
 ## Usage
 
@@ -68,7 +59,64 @@ for full installation options, see the official repository here : [EthereumJ](ht
 
 * Launch a synch with a specific blockchain (Ropsten for example): 
 
-`./gradlew run runRopsten`
+`./gradlew runRopsten`  /* lauching run instead of runRopsten run the Homestead Blockchain*/
+
+See ethereumj-core/build.gradle for all tasks.
+
+## Import EthereumJ in your Java project
+
+
+Add https://oss.jfrog.org/libs-snapshot/ as a repository to your build script
+Add a dependency on org.ethereum:ethereumj-core:${VERSION}, where ${VERSION} is of the form 1.3.9-RELEASE.
+
+As an exemple, insert this bloc into your build.gradle file, above others dependencies or repositories.
+
+```
+repositories {
+    maven {
+    	url 'https://oss.jfrog.org/libs-snapshot/'
+    }
+}
+
+dependencies {
+	compile 'org.ethereum:ethereumj-core:1.3.9-RELEASE'
+}
+
+```
+
+### Building an executable JAR
+
+```
+
+cd ethereumj
+cp ethereumj-core/src/main/resources/ethereumj.conf ethereumj-core/src/main/resources/user.conf
+vim ethereumj-core/src/main/resources/user.conf # adjust user.conf to your needs
+./gradlew clean shadowJar
+
+```
+
+We modified user.conf that way, by adding these lines :
+```
+# List of the peers to start
+    # the search of the online peers
+    # values: [ip:port, ip:port, ip:port ...]
+    ip.list = [
+        "94.242.229.4:40404",
+        "94.242.229.203:30303"
+    ]
+
+    # Network id
+networkId = 3
+
+
+
+### Import the JAR into your SXP project
+
+Just copy/past you JAR file in the libs folder of your SXP project : 
+
+<code> cp your_path/ethereumj/ethereumj-core/build/libs/your_jar.jar  your_path/SXP/libs/ </code>
+
+
 
 
 
