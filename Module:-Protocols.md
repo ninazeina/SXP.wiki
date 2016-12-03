@@ -31,6 +31,11 @@ EthereumJ is an Ethereum client. It is a pure Java implementation of the Ethereu
 This client allows us to create or retrieve a SmartContract, compile it into bytecode, deploy it on the Ethereum blockchain, and call its inherent functions later. EthereumJ gets the contract from Establisher, then call the Solc compilator, which compiles contacts written in Solidity into bytecode. Once our contract is compiled, EthereumJ synchronizes with the Ethereum blockchain and deploy our contract on it via a specific transaction. Then we are able to call the functions inherent to our SmartContract, and "modify" its state, like signing a transaction, for exemple.
 We made our protocol in a way that future developers of our project won't have to code or manipulate EthereumJ, but only using it via SXP. In order to do so, we made a jar with our pre-configured Ethereumj package, which we added in the libs directory of our SXP project. Of course we will detail how to install EthereumJ as a independant module, so that you could configure it as you will.
 
+Note that each transaction on the blockchain will cost you a small amount of _ether_, you can use this address for testing purposes **only** : 
+* Address :
+* Private Key :  
+
+Of course we insist that this is for testing purposes only, NEVER give your private key to anyone. It is possible to mine ether to your address, you can contact us for more infos.
 
 ### Authors : 
 * [Alexis Mestrallet](alex6683@hotmail.fr), [Philippe Risch](philippe.risch@etu.univ-amu.fr)
