@@ -267,9 +267,17 @@ Now that your contract is (at least !) successfully deployed on the blockchain, 
 Calling the function of a contract means to create a new transaction, deploy it and modifying the state of the contract.  
 Just know that you need to call the functions you defined in your contract to execute them, for example calling <code> get() </code> in our <code> Sample </code> contract returns the value of the variable i.
 
-### Step 5 : Conclusion
+### Step 5 : Conclusion and Tests
 
-Now that you have all the elements in hands, you will be able to create your own protocol using EthereumJ.
+Now that you have all the elements in hands, you will be able to create your own protocol using EthereumJ.  
+Our Establisher protocol connect two peers for an exchange, however we need two users with a valid Ethereum account.
+So we tested `Establisher` and `EthereumImpl` separately. In order to test EthereumImpl, simply launch a `./gradlew run` from the SXP folder.
 
-## Testing
+## Improvements
 
+Once solved the peer issue, we'll be able to fully add a valid Ethereum implementation in Establisher.  
+The SmartContract we are deploying could be improved to, with more specific functions :  
+* Cancel the SmartContract after a certain amount of time without two valid signatures.
+* We made some access-security functions that are not implemented and will be of use once solved the peer issue.  
+* We could add a test which checks the hash of the SmartContract deployed on the blockchain so we are sure it wasn't modified during the whole process.  
+* Make it possible to choose a specific blockchain in an easier way than modifying `user.conf`.
