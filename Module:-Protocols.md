@@ -271,3 +271,5 @@ Just know that you need to call the functions you defined in your contract to ex
 
 Now that you have all the elements in hands, you will be able to create your own protocol using EthereumJ.
 
+## Testing
+
