@@ -24,13 +24,16 @@ As said above in the intro, Establisher is composed of a module named Network, w
 
 Establisher is a service which is added to every peer the moment of its creation (when SXP is launched for exemple : you can use them to start synchronizing a blockchain in order to deploy a contract).  
 Once User1 (let's call it Owner now) has defined the items he wants to trade, and more globally the terms of the contract, he needs to send the contract to User2 (let's call it Client now). In order to do so :  
+
 * Retrieve the Establishers :  
+
 ```
 (BlockChainEstablisher).peer1.getService("establisher");
 (BlockChainEstablisher).peer2.getService("establisher");
 ```
 
 * Add connected listeners  
+
 ```
 establisher1 = addListener(NewContractListener(), peer2.getUni());  
 establisher2 = addListener(NewContractListener(), peer1.getUni());  
@@ -42,9 +45,11 @@ establisher2 = addListener(NewContractListener(), peer1.getUni());
 establisher1.initialize(true, "Owner") /* true defines Owner as the.. owner of the contract */
 ``` 
 
-* We send ContractMessage
+* Sending ContractMessage
 
-<code> establisher1.sendContract("Contract1", peer1.getUni(), itemVoulu.getId(), itemAEchanger.getId(), getPeer2().getUni()); </code>
+```
+establisher1.sendContract("Contract1", peer1.getUni(), itemVoulu.getId(), itemAEchanger.getId(), getPeer2().getUni());
+```
 From now on, Client receive a message that indicates an exchange request, and have to give his Wish :  
 ```
 establisher2.sendWish($WISH, peer2.getUni(), peer1.getUni());  
