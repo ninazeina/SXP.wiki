@@ -217,7 +217,7 @@ Just copy/past you JAR file in the libs folder of your SXP project :
 
 
 
-## Usage of EthereumJ Protocol
+## Full EthereumJ Protocol
 
 In order to deploy a contract, a solid comprehension of what a blockchain is and how it works is essential.
 Contracts are written in a high level programming-language similar to JavaScript.
