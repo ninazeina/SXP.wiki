@@ -95,9 +95,9 @@ As an independent module :
 From command line (Linux users only) :  
 
 ```
-git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/
-cd your_path/ethereumj
-./gradlew build 
+> git clone https://github.com/ethereum/ethereumj     /*In the repository of your choice*/
+> cd your_path/ethereumj
+> ./gradlew build 
 ``` 
 
 You can also change the configuration of ethereumj by editing the ethereumj.conf file (in ethereumj-core/src/main/resources/). It allows you to choose the blockchain you want to use for example (line 145), or the range of peers you want to connect to.. everything is customizable here to your needs.
@@ -138,10 +138,10 @@ dependencies {
 ### Building an executable JAR
 
 ```
-cd ethereumj
-cp ethereumj-core/src/main/resources/ethereumj.conf ethereumj-core/src/main/resources/user.conf
-vim ethereumj-core/src/main/resources/user.conf # adjust user.conf to your needs
-./gradlew clean shadowJar
+> cd ethereumj
+> cp ethereumj-core/src/main/resources/ethereumj.conf ethereumj-core/src/main/resources/user.conf
+> vim ethereumj-core/src/main/resources/user.conf # adjust user.conf to your needs
+> ./gradlew clean shadowJar
 ```
 
 We adjusted user.conf to our needs, by adding these lines :
