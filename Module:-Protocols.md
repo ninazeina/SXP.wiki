@@ -71,7 +71,7 @@ Note that it is not an absolute necessity to use listeners. You'll however need 
 git clone https://github.com/ninazeina/SXP.git /* in the repository of your choice */
 ```
 
-## Usage Establisher
+## Usage 
 
 Establisher is used by SXP, but you don't need to "call it". see EthereumJ Usage below.  
 For testing purposes :  
