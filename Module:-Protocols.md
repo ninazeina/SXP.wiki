@@ -89,8 +89,8 @@ This client allows us to create or retrieve a SmartContract, compile it into byt
 We made our protocol in a way that future developers of our project won't have to code or manipulate EthereumJ, but only using it via SXP. In order to do so, we made a jar with our pre-configured Ethereumj package, which we added in the libs directory of our SXP project. Of course we will detail how to install EthereumJ as a independant module, so that you could configure it as you will.
 
 Note that each transaction on the blockchain will cost you a small amount of _ether_, you can use this address for testing purposes **only** : 
-* Address :
-* Private Key :  
+* Address : 0f3bce1d0d5bf08310c53965260b6d0ae3e5b06f
+* Private Key : 287fc6941394e06872850966e20fe190ad43b3d0a3caa82e42cd077a6aaeb8b5 
 
 Of course we insist that this is for testing purposes only, NEVER give your private key to anyone. It is possible to mine ether to your address, you can contact us if there is no more ether stored at this address, we'll mine some for you !
 
