@@ -223,7 +223,8 @@ In order to deploy a contract, a solid comprehension of what a blockchain is and
 Contracts are written in a high level programming-language similar to JavaScript.
 Usage of Solidity is recommended, as it is the most common way to write a contract for deployment purpose.  
 We created a Java class which fully implements the org.ethereum package. By doing so, we abstracted the Ethereumj module so that we don't need to modify it to use it. We implemented all our methods in that class : EthereumjImpl.java.
-It is essential to synchronized a blockchain before attempting anything. That's why we are using an EthereumListener in order to check it, before going through the followings steps.
+It is essential to synchronized a blockchain before attempting anything. That's why we are using an EthereumListener in order to check it, before going through the followings steps.  
+All the methods described below are commented in our code, for full understanding check `EthereumImpl.java`
 
 ### Step 1 : Write your first contract
 
