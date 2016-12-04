@@ -65,16 +65,22 @@ This module is the part of the protocol that allows two peers to communicate via
 
 Note that it is not an absolute necessity to use listeners. You'll however need to add a new service in <code> PeerFactory </code>
 
+## Installation
+
+```
+git clone https://github.com/ninazeina/SXP.git /* in the repository of your choice */
+```
+
+## Usage Establisher
+
+Establisher is used by SXP, but you don't need to "call it". see EthereumJ Usage below.  
+For testing purposes :  
+
+<code> gradle test --tests controller* </code>
 
 
 ### Authors : 
 * [Benjamin Soriano](benjamin13127@gmail.com), [Nina Thiongane](ninazeina@gmail.com)  
-
-## Installation
-
-```
-git clone
-
 
 ## Module EthereumJ
 
