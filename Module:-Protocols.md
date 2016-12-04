@@ -38,7 +38,9 @@ establisher2 = addListener(NewContractListener(), peer1.getUni());
 
 * Initialize Owner Establisher  
 
-<code> establisher1.initialize(true, "Owner") /* true defines Owner as the.. owner of the contract */ </code>  
+```
+establisher1.initialize(true, "Owner") /* true defines Owner as the.. owner of the contract */
+``` 
 
 * We send ContractMessage
 
