@@ -28,11 +28,11 @@ Once User1 (let's call it Owner now) has defined the items he wants to trade, an
 * Retrieve the Establishers :  
 
 ```
-(BlockChainEstablisher).peer1.getService("establisher");
-(BlockChainEstablisher).peer2.getService("establisher");
+(BlockChainEstablisher) peer1.getService("establisher");
+(BlockChainEstablisher) peer2.getService("establisher");
 ```
 
-* Add connected listeners  
+* Add connected listeners (optional)
 
 ```
 establisher1 = addListener(NewContractListener(), peer2.getUni());  
@@ -72,6 +72,8 @@ Note that it is not an absolute necessity to use listeners. You'll however need 
 
 ## Installation
 
+```
+git clone
 
 
 ## Module EthereumJ
