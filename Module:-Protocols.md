@@ -4,14 +4,14 @@ Before using our Establisher protocol, it is highly recommended to familiarize y
 
 ## api
 
-* `Establisher` and `EstablisherListener`
+* `Establisher` and `EstablisherListener`.
 * `EthereumJ` a pure Java implementation of the Ethereum Protocol, an Ethereum client.
+* `EthereumSXP` Interface that use EthereumJ.  
 
 ## implementation
 
-* `contract.ElGamalContract` El Gamal based contracts.
-* `sigma` implements sigma protocols. The main parts of the sigma protocol are located in `sigma.Sender` and `sigma.Receiver`.network
-* `ethereumj-core` implements the creation, compilation and deployment of a contract on the Ropsten Ethereum Blockchain
+* `EthereumImpl` implements synchronization of the blockchain, deploy a contract and call its functions.  
+* `BlockChainEstablisher` implements Establisher protocol.
 
 ## Module Establisher
 
