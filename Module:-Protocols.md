@@ -1,6 +1,6 @@
 ## **Introduction**
 
-Before using our Establisher protocol, it is highly recommended to familiarize yourself with the Blockchain technology, SmartContracts, and mostly with [Ethereum](https://www.ethereum.org/), a decentralized application that runs smart contracts on its blockchain. Our whole deploying contract protocol relies on two modules: Establisher and EthereumJ, which is implemented by Establisher. The main goal of our protocol is to deploy a contract on a blockchain based on the wishes and the terms defined by two SXP users.
+Before using our Establisher protocol, it is highly recommended to familiarize yourself with the Blockchain technology, SmartContracts, and mostly with [Ethereum](https://www.ethereum.org/), a decentralized application that runs smart contracts on its blockchain. Our whole deploying contract protocol relies on two modules: Establisher (itself composed of a sub-module Network) and EthereumJ, which is implemented by Establisher. The main goal of our protocol is to deploy a contract on a blockchain based on the wishes and the terms defined by two SXP users.
 
 ## api
 
@@ -10,7 +10,7 @@ Before using our Establisher protocol, it is highly recommended to familiarize y
 ## implementation
 
 * `contract.ElGamalContract` El Gamal based contracts.
-* `sigma` implements sigma protocols. The main parts of the sigma protocol are located in `sigma.Sender` and `sigma.Receiver`.
+* `sigma` implements sigma protocols. The main parts of the sigma protocol are located in `sigma.Sender` and `sigma.Receiver`.network
 * `ethereumj-core` implements the creation, compilation and deployment of a contract on the Ropsten Ethereum Blockchain
 
 ## Module Establisher
@@ -18,6 +18,18 @@ Before using our Establisher protocol, it is highly recommended to familiarize y
 Establisher is a protocol which connect two peers and allow them to communicate through jxta service, and that implements the Java implementation protocol of Ethereum, EthereumJ.
 jxta is a service we implemented by ourselves.   
 Usage is the following : connecting two peers and allowing them to exchange about whether they want to make a deal or not on the SXP free market. If they will to do so, Establisher creates a contract written in Solidity (high-level language similar to JavaScript, used to write SmartContracts), based on the terms defined by the user who firstly wanted to make a trade, then launch the EthereumJ client that will compile the corresponding contract and deploy it on the Ethereum blockchain, so it could be signed.  
+As said above in the intro, Establisher is composed of a module named Network, we describe his functionalities below.
+
+### Sub-Module Network
+
+This module is the part of the protocol that allows two peers to communicate via services like jxta. In order to create a service for P2P communication with SXP project, one must go trough the following steps :  
+* Create a Class <code> MessageSample extends MessagesImpl </code> in <code> network/impl/messages </code> with the elements of your message in a <code> String </code> format (see messages samples in the package).  
+* Create an Interface <code> ServiceSample extends Service </code> in <code> network/api </code>. Implement this Interface with a Name that will allow you to identify the service in use, and with some writing-messages methods (see <code> ContractService </code> in the same package).  
+* Create a class <code> JxtaServiceSample extends JxtaService implements ServiceSample </code> in <code> network/impl/jxta </code> that implements some sending-messages methods, and a pipe <code> MsgEvent </code> that stores an Event whenever a user sends a MessageSample (see JxtaContractService).  
+
+Note that it is not an absolute necessity to use listeners. You'll however need to add a new service in <code> PeerFactory </code>
+
+
 
 ### Authors : 
 * [Benjamin Soriano](benjamin13127@gmail.com), [Nina Thiongane](ninazeina@gmail.com)  
